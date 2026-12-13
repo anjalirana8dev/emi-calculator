@@ -1,0 +1,447 @@
+/* Mobile first. The base rules lay out one column, and the media query
+   near the end puts the inputs and the result side by side. */
+
+:root {
+  color-scheme: light dark;
+  --page: #eef1f7;
+  --card: #ffffff;
+  --ink: #131a2e;
+  --muted: #5f6880;
+  --line: #dde2ec;
+  --field: #f5f7fb;
+  --accent: #3b5bdb;
+  --error: #c0392b;
+  --error-bg: #fdecea;
+
+  /* The result panel is dark in both colour schemes. */
+  --panel: #111a36;
+  --panel-ink: #f4f6fc;
+  --panel-muted: #a3adc8;
+  --panel-line: #2a3558;
+  --principal: #7c9cff;
+  --interest: #ffb454;
+
+  --radius: 1rem;
+  --shadow: 0 0.5rem 1.5rem rgb(19 26 46 / 0.07);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #0b0f1c;
+    --card: #141a2c;
+    --ink: #eceff8;
+    --muted: #98a1b8;
+    --line: #262e45;
+    --field: #0f1424;
+    --accent: #7c9cff;
+    --error: #ff8a7a;
+    --error-bg: #3a1a17;
+    --panel: #1a2550;
+    --shadow: none;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--ink);
+  background: var(--page);
+}
+
+input,
+button {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.125rem;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Page */
+
+.page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: 2rem 1rem 3rem;
+}
+
+.page-header h1 {
+  margin: 0;
+  font-size: 2rem;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.page-header p {
+  margin: 0.5rem 0 0;
+  color: var(--muted);
+}
+
+.layout {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.card {
+  padding: 1.25rem;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+/* Inputs */
+
+.inputs {
+  display: grid;
+  gap: 1.75rem;
+  align-content: start;
+}
+
+.field-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.field-top > label {
+  font-weight: 600;
+}
+
+.input-box {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  width: 11rem;
+  padding: 0 0.75rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+}
+
+.input-box.medium {
+  width: 7rem;
+}
+
+.input-box.small {
+  width: 5.5rem;
+}
+
+.input-box:focus-within {
+  border-color: var(--accent);
+}
+
+.input-box:has([aria-invalid='true']) {
+  border-color: var(--error);
+  background: var(--error-bg);
+}
+
+.input-box input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.5rem 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  background: none;
+  border: 0;
+  /* Hide the browser's up and down arrows. The slider does that job. */
+  appearance: textfield;
+}
+
+.input-box input::-webkit-inner-spin-button,
+.input-box input::-webkit-outer-spin-button {
+  appearance: none;
+}
+
+/* The box draws the focus ring for the input inside it. */
+.input-box input:focus-visible {
+  outline: none;
+}
+
+.input-box:has(input:focus-visible) {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.125rem;
+}
+
+.unit {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.tenure-controls {
+  display: flex;
+  gap: 0.5rem;
+}
+
+/* Years and months switch */
+
+.toggle {
+  display: flex;
+  margin: 0;
+  padding: 0.1875rem;
+  background: var(--field);
+  border: 1px solid var(--line);
+  border-radius: 0.625rem;
+}
+
+.toggle label {
+  position: relative;
+  cursor: pointer;
+}
+
+.toggle input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.toggle span {
+  display: block;
+  padding: 0.3125rem 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--muted);
+  border-radius: 0.4375rem;
+}
+
+.toggle input:checked + span {
+  color: #ffffff;
+  background: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  .toggle input:checked + span {
+    color: #0b0f1c;
+  }
+}
+
+.toggle input:focus-visible + span {
+  outline: 0.125rem solid var(--accent);
+  outline-offset: 0.125rem;
+}
+
+/* Sliders */
+
+input[type='range'] {
+  display: block;
+  width: 100%;
+  margin: 1rem 0 0;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.range-ends {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 0.25rem;
+  font-size: 0.8125rem;
+  color: var(--muted);
+}
+
+.error {
+  margin: 0.5rem 0 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--error);
+}
+
+/* Result panel */
+
+.results {
+  color: var(--panel-ink);
+  background: var(--panel);
+  border-color: var(--panel);
+}
+
+.results-label {
+  margin: 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--panel-muted);
+}
+
+.emi {
+  margin: 0.25rem 0 0;
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.breakdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--panel-line);
+}
+
+/* A ring split between interest and principal.
+   app.js sets --interest-share to the interest percentage of the total payment. */
+.donut {
+  --interest-share: 0%;
+  flex: none;
+  width: 8rem;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--interest) var(--interest-share), var(--principal) 0);
+  mask: radial-gradient(circle, transparent 58%, #000 59%);
+}
+
+.breakdown dl {
+  flex: 1 1 12rem;
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.breakdown dl div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.breakdown dt {
+  color: var(--panel-muted);
+}
+
+.breakdown dd {
+  margin: 0;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.breakdown .total {
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--panel-line);
+}
+
+.breakdown .total dt {
+  color: var(--panel-ink);
+}
+
+.dot {
+  display: inline-block;
+  width: 0.625rem;
+  height: 0.625rem;
+  margin-right: 0.5rem;
+  border-radius: 50%;
+}
+
+.dot.principal {
+  background: var(--principal);
+}
+
+.dot.interest {
+  background: var(--interest);
+}
+
+/* Yearly table */
+
+.schedule {
+  margin-top: 1rem;
+}
+
+.schedule h2 {
+  margin: 0 0 0.75rem;
+  font-size: 1.125rem;
+}
+
+.table-scroll {
+  max-height: 24rem;
+  overflow: auto;
+  border-radius: 0.5rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  padding: 0.625rem 0.75rem;
+  text-align: right;
+  white-space: nowrap;
+  border-bottom: 1px solid var(--line);
+}
+
+th:first-child,
+td:first-child {
+  text-align: left;
+}
+
+th {
+  position: sticky;
+  top: 0;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--muted);
+  background: var(--card);
+}
+
+tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+td.empty-row {
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--muted);
+}
+
+/* Wider screens */
+
+@media (min-width: 48rem) {
+  .page {
+    padding: 3.5rem 1.5rem 4rem;
+  }
+
+  .page-header h1 {
+    font-size: 2.5rem;
+  }
+
+  .layout {
+    grid-template-columns: 1.1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 2rem;
+  }
+
+  .card {
+    padding: 2rem;
+  }
+
+  .schedule {
+    margin-top: 1.5rem;
+  }
+}

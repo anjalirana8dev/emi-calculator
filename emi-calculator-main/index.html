@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>EMI Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="page-header">
+        <h1>EMI Calculator</h1>
+        <p>See the monthly payment on a loan and how much of it is interest.</p>
+      </header>
+
+      <div class="layout">
+        <form id="emi-form" class="card inputs" novalidate>
+          <div class="field">
+            <div class="field-top">
+              <label for="amount">Loan amount</label>
+              <div class="input-box">
+                <span class="unit">₹</span>
+                <input type="number" id="amount" value="2500000" min="0" step="any" inputmode="decimal" aria-describedby="amount-error" />
+              </div>
+            </div>
+            <input type="range" id="amount-range" data-for="amount" min="100000" max="20000000" step="50000" value="2500000" aria-label="Loan amount slider" />
+            <div class="range-ends"><span>₹1 lakh</span><span>₹2 crore</span></div>
+            <p class="error" id="amount-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="rate">Interest rate per year</label>
+              <div class="input-box medium">
+                <input type="number" id="rate" value="8.5" min="0" step="any" inputmode="decimal" aria-describedby="rate-error" />
+                <span class="unit">%</span>
+              </div>
+            </div>
+            <input type="range" id="rate-range" data-for="rate" min="0" max="20" step="0.1" value="8.5" aria-label="Interest rate slider" />
+            <div class="range-ends"><span>0%</span><span>20%</span></div>
+            <p class="error" id="rate-error" role="alert" hidden></p>
+          </div>
+
+          <div class="field">
+            <div class="field-top">
+              <label for="tenure">Loan tenure</label>
+              <div class="tenure-controls">
+                <div class="input-box small">
+                  <input type="number" id="tenure" value="20" min="0" step="1" inputmode="numeric" aria-describedby="tenure-error" />
+                </div>
+                <fieldset class="toggle">
+                  <legend class="visually-hidden">Tenure unit</legend>
+                  <label><input type="radio" name="unit" value="years" checked /><span>Yr</span></label>
+                  <label><input type="radio" name="unit" value="months" /><span>Mo</span></label>
+                </fieldset>
+              </div>
+            </div>
+            <input type="range" id="tenure-range" data-for="tenure" min="1" max="30" step="1" value="20" aria-label="Loan tenure slider" />
+            <div class="range-ends"><span id="tenure-min">1 year</span><span id="tenure-max">30 years</span></div>
+            <p class="error" id="tenure-error" role="alert" hidden></p>
+          </div>
+        </form>
+
+        <section class="card results" aria-live="polite" aria-label="Result">
+          <p class="results-label">Monthly EMI</p>
+          <p class="emi" id="emi">₹0</p>
+
+          <div class="breakdown">
+            <div class="donut" id="donut" aria-hidden="true"></div>
+            <dl>
+              <div>
+                <dt><span class="dot principal"></span>Principal</dt>
+                <dd id="principal">₹0</dd>
+              </div>
+              <div>
+                <dt><span class="dot interest"></span>Total interest</dt>
+                <dd id="interest">₹0</dd>
+              </div>
+              <div class="total">
+                <dt>Total payment</dt>
+                <dd id="total">₹0</dd>
+              </div>
+            </dl>
+          </div>
+        </section>
+      </div>
+
+      <section class="card schedule">
+        <h2>Year by year</h2>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Yearly repayment table">
+          <table>
+            <thead>
+              <tr>
+                <th>Year</th>
+                <th>Principal paid</th>
+                <th>Interest paid</th>
+                <th>Balance left</th>
+              </tr>
+            </thead>
+            <tbody id="schedule-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="emi.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
